@@ -140,7 +140,7 @@ dialog::backdrop{background:rgba(8,20,33,.75)}
 .thumb img{width:100%;height:100%;object-fit:cover}
 .thumb.on{border-color:var(--amber)}
 .thumb .pl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
-.info2{flex:1 1 420px;display:flex;flex-direction:column;gap:16px}
+.info2{flex:1 1 340px;display:flex;flex-direction:column;gap:16px}
 .info2 h2{font-size:clamp(24px,3vw,32px);line-height:1.15;color:var(--navy)}
 .info2 .lead{margin:0;font-size:16px;line-height:1.6;color:var(--text2)}
 .blk{border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:6px}
@@ -169,6 +169,8 @@ dialog::backdrop{background:rgba(8,20,33,.75)}
   .js .rv{opacity:1;transform:none}
   .bar.run i{width:100%}
 }
+.contact .info a:not(.btn){color:inherit;text-decoration:underline;text-underline-offset:3px}
+.contact .info [hidden]{display:none}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -287,8 +289,8 @@ dialog::backdrop{background:rgba(8,20,33,.75)}
     </div>
     <div class="info rv" style="--d:.1s">
       <a class="btn btn-amber" id="wa" href="#">Escribir por WhatsApp</a>
-      <span>Correo: <span id="mail"></span></span>
-      <span>Teléfono: <span id="phone"></span></span>
+      <span id="mail-row">Correo: <a id="mail"></a></span>
+      <span id="phone-row">Teléfono: <a id="phone"></a></span>
     </div>
   </div>
 </section>
@@ -311,8 +313,8 @@ dialog::backdrop{background:rgba(8,20,33,.75)}
    CONFIGURACIÓN: edita aquí los datos de contacto
    ===================================================== */
 const CONFIG = {
-  correo: "[COMPLETAR]",
-  telefono: "[COMPLETAR]",
+  correo: "",             // Vacío = no se muestra
+  telefono: "+56 9 7916 5088",
   whatsapp: ""            // solo números, con 56. Ej: 56912345678. Vacío = se oculta el botón
 };
 
@@ -334,45 +336,45 @@ const PROYECTOS = [
       { titulo:"Tecle y estructura del agitador", mp4:"video_6.mp4", img:"portada_video_6.jpg" } ],
     resumen:"Agitador que sube y baja con un tecle para mezclar el contenido de estanques IBC.",
     problema:"Para homogeneizar un líquido o mezcla dentro de un estanque IBC, el agitador debe bajar al interior del estanque y luego subir para poder retirarlo con la grúa horquilla.",
-    solucion:"Automatizamos la subida y bajada del agitador con un tecle. El estanque se ubica con la grúa horquilla, el agitador baja, mezcla y luego sube para sacar el estanque. El mando está en un tablero con selectores, pulsadores, luces piloto y parada de emergencia. [COMPLETAR: cómo funciona el ciclo]",
-    equipos:"Tecle eléctrico, motor agitador, tablero eléctrico de control con protecciones termomagnéticas y contactores Schneider Electric EasyPact. [COMPLETAR: modelos y si usa PLC]",
-    resultado:"[COMPLETAR: resultado real, solo si está confirmado]" },
+    solucion:"Automatizamos la subida y bajada del agitador con un tecle. El estanque se ubica con la grúa horquilla, el agitador baja, mezcla y luego sube para sacar el estanque. El mando está en un tablero con selectores, pulsadores, luces piloto y parada de emergencia.",
+    equipos:"Tecle eléctrico, motor agitador, tablero eléctrico de control con protecciones termomagnéticas y contactores Schneider Electric EasyPact.",
+    resultado:"" },
   { titulo:"Máquina tapadora de frascos: programación desde cero", cat:"Envasado", img:"imagen_4.jpg", fotos:[],
     videos:[
       { titulo:"Ingreso de frascos a la máquina", mp4:"video_7.mp4", img:"portada_video_7.jpg" },
       { titulo:"Alimentación de tapas", mp4:"video_8.mp4", img:"portada_video_8.jpg" },
       { titulo:"Cabezal de tapado", mp4:"video_9.mp4", img:"portada_video_9.jpg" } ],
     resumen:"PLC Siemens S7-1200, encoder, sensor y cilindro neumático en el ingreso, y pantalla HMI.",
-    problema:"La máquina tapadora requería mejoras en su funcionamiento, por lo que su control tuvo que programarse desde cero. [COMPLETAR: qué limitación tenía antes]",
+    problema:"La máquina tapadora requería mejoras en su funcionamiento, por lo que su control tuvo que programarse desde cero.",
     solucion:"Programamos desde cero el control en un PLC Siemens S7-1200. Agregamos un sensor y un cilindro neumático en el ingreso de los frascos, y un encoder que coordina todo el movimiento de la máquina. También programamos una pantalla HMI Siemens KTP600 con ajustes para el operador.",
     equipos:"PLC Siemens S7-1200, HMI Siemens KTP600, encoder, sensor de ingreso de frascos y cilindro neumático.",
-    resultado:"[COMPLETAR: resultado real, solo si está confirmado]" },
+    resultado:"" },
   { titulo:"Automatización completa de una línea de frascos de vidrio", cat:"Línea de proceso", img:"portada_video_13.jpg", fotos:[],
     videos:[
       { titulo:"Horno de secado de frascos", mp4:"video_13.mp4", img:"portada_video_13.jpg" },
-      { titulo:"Línea de proceso [COMPLETAR: qué muestra]", mp4:"video_14.mp4", img:"portada_video_14.jpg" },
+      { titulo:"Línea de proceso", mp4:"video_14.mp4", img:"portada_video_14.jpg" },
       { titulo:"Llenado automático con miel", mp4:"video_15.mp4", img:"portada_video_15.jpg" } ],
     resumen:"Lavado con vapor, horno de secado y llenado automático con miel, controlado con PLC Delta.",
-    problema:"[COMPLETAR: qué necesitaba el cliente]",
+    problema:"",
     solucion:"Automatizamos la línea completa. Los frascos entran a una cámara volteadora donde se lavan y desinfectan con vapor. Luego pasan por un horno de secado y llegan a una zona donde se ordenan y se llenan automáticamente con miel. La máquina permite elegir entre frasco chico y frasco grande. Usa vapor y cilindros electroneumáticos, y la programamos en un PLC Delta.",
-    equipos:"PLC Delta, cilindros electroneumáticos y sistema de vapor. [COMPLETAR: modelos y sensores]",
-    resultado:"[COMPLETAR: resultado real, solo si está confirmado]" },
+    equipos:"PLC Delta, cilindros electroneumáticos y sistema de vapor.",
+    resultado:"" },
   { titulo:"Máquina probadora de hermeticidad de tarros", cat:"Envasado", img:"imagen_5.jpg", fotos:[],
     videos:[
       { titulo:"Probadora de tarros, video 1", mp4:"video_10.mp4", img:"portada_video_10.jpg" },
       { titulo:"Probadora de tarros, video 2", mp4:"video_11.mp4", img:"portada_video_11.jpg" },
       { titulo:"Probadora de tarros, video 3", mp4:"video_12.mp4", img:"portada_video_12.jpg" } ],
     resumen:"Prueba los tarros sumergidos en agua inyectando aire comprimido. Control con PLC Delta.",
-    problema:"[COMPLETAR: qué necesitaba el cliente]",
-    solucion:"Programamos una máquina que comprueba la hermeticidad de los tarros: se sumergen en agua y se les inyecta aire comprimido. El control está en un PLC Delta. [COMPLETAR: ciclo de prueba]",
-    equipos:"PLC Delta, sistema de aire comprimido y recipiente con agua. [COMPLETAR: modelo del PLC, sensores y válvulas]",
-    resultado:"[COMPLETAR: resultado real, solo si está confirmado]" },
+    problema:"",
+    solucion:"Programamos una máquina que comprueba la hermeticidad de los tarros: se sumergen en agua y se les inyecta aire comprimido. El control está en un PLC Delta.",
+    equipos:"PLC Delta, sistema de aire comprimido y recipiente con agua.",
+    resultado:"" },
   { titulo:"Tablero de control de nivel para dos estanques con agitadores", cat:"Tableros", img:"imagen_6.jpg", fotos:["imagen_7.jpg"], videos:[],
     resumen:"PLC y HMI Delta, variadores por RS485 y sensores ultrasónicos de nivel 4-20 mA.",
-    problema:"[COMPLETAR: qué necesitaba el cliente]",
+    problema:"",
     solucion:"Armamos un tablero para controlar el nivel de dos estanques, cada uno con agitadores. El control usa un PLC y una pantalla HMI Delta. El PLC comanda los variadores de las bombas y de los agitadores por RS485, y el nivel se mide con sensores ultrasónicos de 4-20 mA.",
     equipos:"PLC Delta, HMI Delta, variadores de frecuencia (RS485) y sensores ultrasónicos de nivel 4-20 mA.",
-    resultado:"[COMPLETAR: resultado real, solo si está confirmado]" }
+    resultado:"" }
 ];
 
 const SERVICIOS = [
@@ -396,8 +398,11 @@ const PLAY = '<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* Contacto */
-$('#mail').innerHTML = txt(CONFIG.correo);
-$('#phone').innerHTML = txt(CONFIG.telefono);
+// Lo que esté vacío en CONFIG no se muestra
+$('#mail-row').hidden = !CONFIG.correo;
+$('#mail').textContent = CONFIG.correo; $('#mail').href = 'mailto:' + CONFIG.correo;
+$('#phone-row').hidden = !CONFIG.telefono;
+$('#phone').textContent = CONFIG.telefono; $('#phone').href = 'tel:' + CONFIG.telefono.replace(/[^+\d]/g, '');
 if (!CONFIG.whatsapp) $('#wa').hidden = true; else $('#wa').href = 'https://wa.me/' + CONFIG.whatsapp;
 $('#year').textContent = new Date().getFullYear();
 
@@ -547,6 +552,8 @@ $('#services').innerHTML = SERVICIOS.map(([t, d, ico], k) => `<div class="svc rv
 /* Ventana de proyecto con visor de videos y fotos */
 const dlg = $('#dlg');
 let items = [], pos = 0;
+// Un bloque sin texto no se muestra
+const bloque = (titulo, color, texto) => texto ? `<div class="blk"><b style="color:${color}">${titulo}</b><p>${txt(texto)}</p></div>` : '';
 function abrir(i, mp4) {
   const p = PROYECTOS[i];
   items = [...p.videos.map(v => ({ ...v, tipo:'video' })), ...[p.img, ...p.fotos].filter(Boolean).filter(f => !f.startsWith('portada_')).map(f => ({ tipo:'foto', img:f, titulo:'Foto del proyecto' }))];
@@ -562,10 +569,10 @@ function abrir(i, mp4) {
       <span class="tag" style="position:static;align-self:flex-start">${esc(p.cat)}</span>
       <h2 id="dlg-title">${esc(p.titulo)}</h2>
       <p class="lead">${txt(p.resumen)}</p>
-      <div class="blk"><b style="color:#B4472B">01 · EL PROBLEMA</b><p>${txt(p.problema)}</p></div>
-      <div class="blk"><b style="color:#173A5E">02 · LA SOLUCIÓN</b><p>${txt(p.solucion)}</p></div>
-      <div class="blk"><b style="color:#5A6B7C">EQUIPOS UTILIZADOS</b><p>${txt(p.equipos)}</p></div>
-      <div class="blk"><b style="color:#2C7A4B">03 · EL RESULTADO</b><p>${txt(p.resultado)}</p></div>
+      ${bloque('EL PROBLEMA', '#B4472B', p.problema)}
+      ${bloque('LA SOLUCIÓN', '#173A5E', p.solucion)}
+      ${bloque('EQUIPOS UTILIZADOS', '#5A6B7C', p.equipos)}
+      ${bloque('EL RESULTADO', '#2C7A4B', p.resultado)}
       <div class="dlg-cta"><span style="font-weight:600;color:#173A5E">¿Necesitas algo similar?</span><a href="#contacto" class="btn btn-amber" id="dlg-contact">Conversemos</a></div>
       <button class="chip" id="dlg-next" style="align-self:flex-start">Siguiente: ${esc(sig.titulo)} →</button>
     </div>`;
